@@ -1,0 +1,46 @@
+# Compiled Binaries & Object Files (C / C++)
+*.exe
+*.out
+*.app
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+
+# Debug Symbols & Profiling
+*.dSYM/
+*.pdb
+*.ilk
+gmon.out
+
+# Java Bytecode & Archives
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# Build Output Directories
+build/
+bin/
+out/
+target/
+
+# IDEs & Editors
+.vscode/
+.idea/
+*.iml
+*.suo
+*.user
+*.swp
+*~
+
+# Operating System Files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
