@@ -1,3 +1,15 @@
+/*
+ * ============================================================================
+ * File Name   : DoublyLinearLinkedList.c
+ * Description : Complete Dynamic Implementation of a Doubly Linear Linked List
+ *               with bidirectional node linkage (prev & next pointers) and full
+ *               CRUD operations (Insert, Delete, Display, Count) at First, Last,
+ *               and arbitrary 1-based positions.
+ * Author      : Gaurav Sanjay More
+ * Language    : C (C99 / C11 Standard)
+ * ============================================================================
+ */
+
 #include<stdio.h>
 #include<stdlib.h>
 
@@ -9,6 +21,19 @@ typedef struct node
     struct node *next;
     struct node *prev;      //$
 }NODE,* PNODE,** PPNODE;
+
+/*
+ * ============================================================================
+ * Function    : InsertFirst
+ * Description : Allocates a new node and inserts it at the beginning of the
+ *               Doubly Linear Linked List, updating head and prev pointers.
+ * Parameters  :
+ *   @param first : Double pointer (PPNODE) to the head node of the list.
+ *   @param iNo   : Integer data value to store in the new node.
+ * Returns     : void
+ * Complexity  : Time: O(1) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
 
 void InsertFirst(PPNODE first,int iNo)
 {
@@ -31,6 +56,20 @@ void InsertFirst(PPNODE first,int iNo)
         *first=newn;
     }
 }
+
+/*
+ * ============================================================================
+ * Function    : InsertLast
+ * Description : Allocates a new node and appends it at the end of the Doubly
+ *               Linear Linked List by traversing to the tail node.
+ * Parameters  :
+ *   @param first : Double pointer (PPNODE) to the head node of the list.
+ *   @param iNo   : Integer data value to store in the new node.
+ * Returns     : void
+ * Complexity  : Time: O(n) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
+
 void InsertLast(PPNODE first,int iNo)
 {
      PNODE newn=NULL;
@@ -60,6 +99,18 @@ void InsertLast(PPNODE first,int iNo)
     }
 }
 
+/*
+ * ============================================================================
+ * Function    : DeleteFirst
+ * Description : Removes the first node from the Doubly Linear Linked List,
+ *               resets the new head's prev pointer to NULL, and frees memory.
+ * Parameters  :
+ *   @param first : Double pointer (PPNODE) to the head node of the list.
+ * Returns     : void
+ * Complexity  : Time: O(1) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
+
 void DeleteFirst(PPNODE first)
 {
     PNODE temp=NULL;
@@ -80,6 +131,18 @@ void DeleteFirst(PPNODE first)
         free(temp);
     }
 }
+
+/*
+ * ============================================================================
+ * Function    : DeleteLast
+ * Description : Traverses to the penultimate node, deallocates the last node
+ *               of the Doubly Linear Linked List, and sets new tail->next NULL.
+ * Parameters  :
+ *   @param first : Double pointer (PPNODE) to the head node of the list.
+ * Returns     : void
+ * Complexity  : Time: O(n) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
 
 void DeleteLast(PPNODE first)
 {
@@ -106,6 +169,18 @@ void DeleteLast(PPNODE first)
     }
 }
 
+/*
+ * ============================================================================
+ * Function    : Display
+ * Description : Traverses the Doubly Linear Linked List from head to tail and
+ *               prints each node's data formatted with bidirectional arrows.
+ * Parameters  :
+ *   @param first : Pointer (PNODE) to the head node of the list.
+ * Returns     : void
+ * Complexity  : Time: O(n) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
+
 void Display(PNODE first)
 {
     printf("The Elements of LinkedList are:\n");
@@ -119,6 +194,18 @@ void Display(PNODE first)
     printf("NULL\n");
 }
 
+/*
+ * ============================================================================
+ * Function    : Count
+ * Description : Iterates through the Doubly Linear Linked List and returns the
+ *               total number of active nodes.
+ * Parameters  :
+ *   @param first : Pointer (PNODE) to the head node of the list.
+ * Returns     : int - Total count of nodes in the linked list.
+ * Complexity  : Time: O(n) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
+
 int Count(PNODE first)
 {
     int iCount=0;
@@ -129,6 +216,20 @@ int Count(PNODE first)
      }
     return iCount;
 }
+
+/*
+ * ============================================================================
+ * Function    : InsertAtpos
+ * Description : Inserts a new node at a specified 1-based position (1 to N+1),
+ *               relinking both next and prev pointers of adjacent nodes.
+ * Parameters  :
+ *   @param first : Double pointer (PPNODE) to the head node of the list.
+ *   @param iNo   : Integer data value to store in the new node.
+ *   @param iPos  : 1-based target insertion index.
+ * Returns     : void
+ * Complexity  : Time: O(n) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
 
 void InsertAtpos(PPNODE first,int iNo,int iPos)
 {
@@ -172,6 +273,19 @@ void InsertAtpos(PPNODE first,int iNo,int iPos)
     }
 }
 
+/*
+ * ============================================================================
+ * Function    : DeleteAtpos
+ * Description : Deletes the node at a specified 1-based position (1 to N),
+ *               stitching adjacent next and prev pointers before freeing memory.
+ * Parameters  :
+ *   @param first : Double pointer (PPNODE) to the head node of the list.
+ *   @param iPos  : 1-based target deletion index.
+ * Returns     : void
+ * Complexity  : Time: O(n) | Auxiliary Space: O(1)
+ * ============================================================================
+ */
+
 void DeleteAtpos(PPNODE first,int iPos)
 {
     PNODE temp=NULL;
@@ -207,6 +321,17 @@ void DeleteAtpos(PPNODE first,int iPos)
         free(target);
     }
 }
+
+/*
+ * ============================================================================
+ * Function    : main
+ * Description : Entry-point driver function demonstrating and validating all
+ *               Doubly Linear Linked List insertion, deletion, traversal, and
+ *               node count operations.
+ * Parameters  : None
+ * Returns     : int - EXIT_SUCCESS (0) upon clean execution.
+ * ============================================================================
+ */
 
 int main()
 {
