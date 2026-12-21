@@ -1,0 +1,96 @@
+#include<stdio.h>
+#include<stdlib.h>
+
+struct node
+{
+    struct node * prev;
+    struct node *next;
+    int data;
+};
+
+typedef struct node NODE;
+typedef struct node *PNODE;
+typedef struct node **PPNODE;
+
+void InsertFirst(PPNODE first,PPNODE last,int iNo)
+{
+    PNODE newn=NULL;
+    newn=(PNODE)malloc(sizeof(NODE));
+    newn->prev=NULL;
+    newn->data=iNo;
+    newn->next=NULL;
+
+    if((*first==NULL) || (*last==NULL))         //LL is Empty
+    {
+        *first=newn;
+        *last=newn;
+    }
+    else
+    {
+        newn->next = *first;
+        (*first)->prev=newn;
+        *first=newn;
+    }
+    (*last)->next=*first;
+    (*first)->prev=*last;
+}
+
+void InsertLast(PPNODE first,PPNODE last,int iNo)
+{
+    PNODE newn=NULL;
+    newn=(PNODE)malloc(sizeof(NODE));
+    newn->prev=NULL;
+    newn->data=iNo;
+    newn->next=NULL;
+
+    if((*first==NULL) || (*last==NULL))         //LL is Empty
+    {
+        *first=newn;
+        *last=newn;
+        newn->next=*first;
+        newn->prev=*first;
+    }
+    else
+    {
+    }
+     (*last)->next=*first;
+     (*first)->prev=*last;
+}
+
+void InsertAtPos(PPNODE first,PPNODE last,int iNo,int iPos)
+{}
+
+void DeleteFirst(PPNODE first,PPNODE last)
+{}
+
+void DeleteLast(PPNODE first,PPNODE last)
+{}
+
+void DeleteAtPos(PPNODE first,PPNODE last,int iPos)
+{}
+
+void Display(PNODE first ,PNODE last)
+{}
+
+int Count(PNODE first ,PNODE last )
+{
+    return 0;
+}
+
+int main()
+{
+    PNODE head=NULL;
+    PNODE tail=NULL;
+    int iRet=0;
+
+    InsertFirst(&head,&tail,51);
+    InsertFirst(&head,&tail,21);
+    InsertFirst(&head,&tail,11);
+    Display(head,tail);
+    iRet=Count(head,tail);
+    printf("Number of Nodes are:%d",iRet);
+    
+
+
+    return EXIT_SUCCESS;
+}
