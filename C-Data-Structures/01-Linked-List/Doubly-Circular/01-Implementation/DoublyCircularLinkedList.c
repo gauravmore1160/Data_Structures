@@ -1,3 +1,14 @@
+/**
+ * @file        DoublyCircularLinkedList.c
+ * @brief       Complete procedural implementation of a Doubly Circular Linked List in C.
+ * @details     Implements bidirectional circular pointer management
+ *              (maintaining head, tail, tail->next == head, and head->prev == tail)
+ *              with full CRUD operations: InsertFirst, InsertLast, InsertAtPos,
+ *              DeleteFirst, DeleteLast, DeleteAtPos, Display, and Count.
+ * @author      Gaurav More
+ * @date        2026-12-22
+ */
+
 #include<stdio.h>
 #include<stdlib.h>
 
@@ -11,6 +22,18 @@ struct node
 typedef struct node NODE;
 typedef struct node *PNODE;
 typedef struct node **PPNODE;
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : InsertFirst
+//  Description   : Allocates a new node, inserts it at the head, maintains circular links, and updates head/tail.
+//  Input         : PPNODE first (Address of head), PPNODE last (Address of tail), int iNo (Data value)
+//  Output        : void
+//  Complexity    : Time O(1) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
 
 void InsertFirst(PPNODE first,PPNODE last,int iNo)
 {
@@ -34,6 +57,18 @@ void InsertFirst(PPNODE first,PPNODE last,int iNo)
     (*last)->next=*first;
     (*first)->prev=*last;
 }
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : InsertLast
+//  Description   : Allocates a new node, appends it at the tail, and maintains circular links.
+//  Input         : PPNODE first (Address of head), PPNODE last (Address of tail), int iNo (Data value)
+//  Output        : void
+//  Complexity    : Time O(1) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
 
 void InsertLast(PPNODE first,PPNODE last,int iNo)
 {
@@ -60,7 +95,17 @@ void InsertLast(PPNODE first,PPNODE last,int iNo)
      (*first)->prev=*last;
 }
 
-
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : DeleteFirst
+//  Description   : Removes the head node, frees its memory, and updates circular links.
+//  Input         : PPNODE first (Address of head), PPNODE last (Address of tail)
+//  Output        : void
+//  Complexity    : Time O(1) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
 
 void DeleteFirst(PPNODE first,PPNODE last)
 {
@@ -84,6 +129,18 @@ void DeleteFirst(PPNODE first,PPNODE last)
     }
 }
 
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : DeleteLast
+//  Description   : Removes the tail node using its prev pointer, frees memory, and updates circular links.
+//  Input         : PPNODE first (Address of head), PPNODE last (Address of tail)
+//  Output        : void
+//  Complexity    : Time O(1) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
 void DeleteLast(PPNODE first,PPNODE last)
 {
     if(*first==NULL&&*last==NULL)
@@ -105,7 +162,17 @@ void DeleteLast(PPNODE first,PPNODE last)
     }
 }
 
-
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : Display
+//  Description   : Traverses the doubly circular list once using a do-while loop and prints node values.
+//  Input         : PNODE first (Head pointer), PNODE last (Tail pointer)
+//  Output        : void
+//  Complexity    : Time O(n) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
 
 void Display(PNODE first ,PNODE last)
 {
@@ -128,6 +195,18 @@ void Display(PNODE first ,PNODE last)
     
 }
 
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : Count
+//  Description   : Traverses the doubly circular list and returns the total number of nodes.
+//  Input         : PNODE first (Head pointer), PNODE last (Tail pointer)
+//  Output        : int (Total node count)
+//  Complexity    : Time O(n) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
 int Count(PNODE first ,PNODE last )
 {
     int iCount=0;
@@ -148,6 +227,19 @@ int Count(PNODE first ,PNODE last )
     }
     return iCount;
 }
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : InsertAtPos
+//  Description   : Validates 1-based position and inserts a new node at that position in the list.
+//  Input         : PPNODE first (Address of head), PPNODE last (Address of tail), int iNo (Data), int iPos (Target position)
+//  Output        : void
+//  Complexity    : Time O(n) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
 void InsertAtPos(PPNODE first,PPNODE last,int iNo,int iPos)
 {
     PNODE newn=NULL;
@@ -188,6 +280,19 @@ void InsertAtPos(PPNODE first,PPNODE last,int iNo,int iPos)
     }
 
 }
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : DeleteAtPos
+//  Description   : Validates 1-based position, unlinks and frees the target node, and relinks neighbors.
+//  Input         : PPNODE first (Address of head), PPNODE last (Address of tail), int iPos (Target position)
+//  Output        : void
+//  Complexity    : Time O(n) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-22
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
 void DeleteAtPos(PPNODE first,PPNODE last,int iPos)
 {
     PNODE temp=NULL;
