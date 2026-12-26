@@ -1,265 +1,156 @@
+/**
+ * @file        StackUsingLinkedList.c
+ * @brief       Complete procedural implementation of a Stack (LIFO) using a Singly Linked List in C.
+ * @details     Implements dynamic stack operations using a linked list backend:
+ *              push (InsertFirst), pop (DeleteFirst), Display, and Count.
+ * @author      Gaurav More
+ * @date        2026-12-26
+ */
+
 #include<stdio.h>
 #include<stdlib.h>
 
-typedef struct node
+struct node
 {
     int data;
     struct node *next;
-}NODE,*PNODE,**PPNODE;
+};
 
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : push
+//  Description   : Allocates a new node and pushes it onto the top (head) of the stack.
+//  Input         : struct node **first (Address of top pointer), int iNo (Data value to push)
+//  Output        : void
+//  Complexity    : Time O(1) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-26
+//
+//////////////////////////////////////////////////////////////////////////////////////////
 
-void InsertFirst(PPNODE first,int iNo)
+void push(struct node **first,int iNo)              //InsertFirst
 {
-    PNODE newn=NULL;
-
-    newn=(PNODE)malloc(sizeof(NODE));
+    struct node *newn=NULL;
+    newn=(struct node *)malloc (sizeof(struct node));
 
     newn->data=iNo;
     newn->next=NULL;
 
-    if(*first==NULL)
+    newn->next=*first;
+    *first=newn;
+
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : pop
+//  Description   : Removes and frees the top node from the stack and returns its data.
+//  Input         : struct node **first (Address of top pointer)
+//  Output        : int (Popped element's value, or -1 if the stack is empty)
+//  Complexity    : Time O(1) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-26
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+int pop(struct node **first)                      //DeleteFirst
+{
+    int iRet=0;
+    struct node *target=NULL;
+
+    if(*first==NULL)                    //Stack is Empty
     {
-        *first=newn;
-    }
+        printf("Stack is Empty\n");
+        return -1;
+    }    
     else
     {
-        newn->next=*first;
-        *first=newn;
+        iRet=(*first)->data;
+        target=*first;
+        *first=(*first)->next;
+        free(target);
+
+        return iRet;
     }
-}
-
-
-void InsertLast(PPNODE first,int iNo)
-{
-    PNODE newn=NULL;
-    PNODE temp=NULL;
-    temp=*first;
-    newn=(PNODE)malloc(sizeof(NODE));
-
-    newn->data=iNo;
-    newn->next=NULL;
-
-    if(*first==NULL)
-    {
-        *first=newn;
-    }
-    else
-    {
-        while(temp->next!=NULL)
-        {
-            temp=temp->next;
-        }
-        temp->next=newn;
-    }
-}
-
-
-void DeleteFirst(PPNODE first )
-{
-    PNODE temp=NULL;
     
-    if(*first==NULL)        //IF LINKEDLIST IS EMPTY
-    {
-        return;
-    }
-
-    else if((*first)->next==NULL)       //IF LL CONTAIN ONE NODE
-    {
-        free(*first);
-        *first=NULL;
-    }
-
-    else            //IF LL CONTAIN MORE THAN ONE NODE
-    {
-        temp=*first;
-        *first=(temp)->next;
-        free(temp);
-
-    }   
+    return 0;
 }
 
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : Display
+//  Description   : Traverses the stack from top to bottom and prints all element values.
+//  Input         : struct node *first (Top pointer)
+//  Output        : void
+//  Complexity    : Time O(n) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-26
+//
+//////////////////////////////////////////////////////////////////////////////////////////
 
-void DeleteLast(PPNODE first )
+void Display(struct node *first)                      
 {
-    PNODE temp=NULL;
-    
-    if(*first==NULL)        //IF LINKEDLIST IS EMPTY
-    {
-        return;
-    }
+    printf("Element of Stack are:\n");
 
-    else if((*first)->next==NULL)       //IF LL CONTAIN ONE NODE
-    {
-        free(*first);
-        *first=NULL;
-    }
-
-    else            //IF LL CONTAIN MORE THAN ONE NODE
-    {
-        temp=*first;    
-        while(temp->next->next!=NULL)
-        {
-            temp=temp->next;
-        }
-        free(temp->next);
-        temp->next=NULL;
-    }
-   
-}
-
-
-void Display(PNODE first)
-{
-    printf("Element of the LinkedList are:\n");
     while(first!=NULL)
     {
-        printf("| %d | -> ",first->data);
+        printf("| %3d |\n",first->data);
         first=first->next;
     }
-      printf("NULL\n");
+    printf("|_____|\n");
+
 }
 
-int Count(PNODE first)
+//////////////////////////////////////////////////////////////////////////////////////////
+//
+//  Function Name : Count
+//  Description   : Traverses the stack and returns the total number of elements.
+//  Input         : struct node *first (Top pointer)
+//  Output        : int (Total element count)
+//  Complexity    : Time O(n) | Space O(1)
+//  Author        : Gaurav More
+//  Date          : 2026-12-26
+//
+//////////////////////////////////////////////////////////////////////////////////////////
+
+int Count(struct node *first)
 {
     int iCount=0;
-
     while(first!=NULL)
     {
-        first=first->next;
         iCount++;
+        first=first->next;
     }
+    
     return iCount;
 }
 
 
-void InsertAtPos(PPNODE first,int iNo,int iPos)
-{
-    PNODE temp=NULL;
-    PNODE newn=NULL;
-    int iSize=0;
-
-    iSize=Count(*first);
-
-    //FILTER
-    if(iPos<1 || iPos>iSize+1)
-    {
-        printf("INVALID POSITION");
-        return;
-    }
-
-    if(iPos==1)
-    {
-        InsertFirst(first,iNo);
-    }
-
-    else if(iPos==iSize+1)
-    {
-        InsertLast(first,iNo);
-    }
-    else
-    {
-        temp=*first;
-        newn=(PNODE)malloc(sizeof(NODE));
-
-        newn->data=iNo;
-        newn->next=NULL;
-
-        for(int i=1;i<iPos-1;i++)
-        {
-            temp=temp->next;
-        }
-
-        newn->next=temp->next;
-        temp->next=newn;
-    }
-
-}
-
-void DeleteAtPos(PPNODE first,int iPos)
-{
-    PNODE temp=NULL;
-    PNODE target=NULL;
-    int iSize=0;
-
-    iSize=Count(*first);
-
-    //FILTER
-    if(iPos<1 || iPos>iSize)
-    {
-        printf("INVALID POSITION");
-        return;
-    }
-
-    if(iPos==1)
-    {
-        DeleteFirst(first);
-    }
-    else if(iPos==iSize)
-    {
-        DeleteLast(first);
-    }
-    else
-    {
-        int iCnt=0;
-        temp=*first;
-
-        for(iCnt=1;iCnt<iPos-1;iCnt++)
-        {
-            temp=temp->next;
-        }
-        target=temp->next;
-        temp->next=target->next;
-        free(target);
-    }
-}
 
 int main()
 {
-
-    PNODE head=NULL;
+    struct node *head=NULL;
     int iRet=0;
-
-    InsertFirst(&head,51);
-    InsertFirst(&head,21);
-    InsertFirst(&head,11);
-    InsertFirst(&head,1);
-    printf("\n");
     
+    push(&head,11);
+    push(&head,21);
+    push(&head,51);
+    push(&head,101);
+    push(&head,111);
+    push(&head,121);
 
     Display(head);
-    printf("\n");
 
+    iRet=pop(&head);
+    printf("Poped Element is:%d\n",iRet);
+
+    iRet=pop(&head);
+    printf("Poped Element is:%d\n",iRet);
+
+    Display(head);
 
     iRet=Count(head);
-    printf("Number od nodes are:%d\n",iRet);
-    printf("\n");
+    printf("Number of Elements in Stack are:%d\n",iRet);
 
-    InsertLast(&head,101);
-    InsertLast(&head,111);
-    InsertLast(&head,121);
-    InsertLast(&head,151);
-    Display(head);
-    printf("\n");
-    
-    DeleteFirst(&head);
-    Display(head);
-    printf("\n");
-
-    DeleteLast(&head);
-    Display(head);
-    printf("\n");
-
-    InsertAtPos(&head,105,5);
-    Display(head);
-    printf("\n");
-
-    DeleteAtPos(&head,5);
-    Display(head);
-    printf("\n");
-
-    iRet=Count(head);
-    printf("Number od nodes are:%d\n",iRet);
-    printf("\n");
- 
     return EXIT_SUCCESS;
 }
