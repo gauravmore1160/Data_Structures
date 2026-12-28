@@ -17,14 +17,11 @@ using namespace std;
     struct node *next;
 };
 
-typedef struct node NODE;
-typedef struct node *PNODE;
-
 #pragma pack(1)
 class SinglyLL
 {
     public:    
-        PNODE first;
+        struct node * first;
         int iCount;
 
     //////////////////////////////////////////////////////////////////////////////////////////
@@ -59,7 +56,7 @@ class SinglyLL
 
     void InsertFirst(int iNo)
     {
-        PNODE newn=NULL;
+        struct node * newn=NULL;
         newn=new node;
 
         newn->data=iNo;
@@ -92,8 +89,8 @@ class SinglyLL
 
     void InsertLast(int iNo)
     {
-        PNODE temp=NULL;
-        PNODE newn=NULL;
+        struct node * temp=NULL;
+        struct node * newn=NULL;
         newn=new node;
 
         newn->data=iNo;
@@ -146,13 +143,13 @@ class SinglyLL
         else 
         {
             int iCnt=0;
-            PNODE newn=NULL;
+            struct node * newn=NULL;
             newn=new node;
 
             newn->data=iNo;
             newn->next=NULL;
 
-            PNODE temp=NULL;
+            struct node * temp=NULL;
             temp=first;
 
             for(iCnt=1;iCnt<iPos-1;iCnt++)
@@ -180,7 +177,7 @@ class SinglyLL
 
     void DeleteFirst()
     {
-        PNODE temp=NULL;
+        struct node * temp=NULL;
         if(first==NULL)
         {
             return;
@@ -213,7 +210,7 @@ class SinglyLL
 
     void DeleteLast()
     {
-        PNODE temp=NULL;
+        struct node * temp=NULL;
         if(first==NULL)
         {
             return;
@@ -266,9 +263,9 @@ class SinglyLL
         else 
         {
             int iCnt=0;
-            PNODE target=NULL;
+            struct node * target=NULL;
 
-            PNODE temp=NULL;
+            struct node * temp=NULL;
             temp=first;
 
             for(iCnt=1;iCnt<iPos-1;iCnt++)
@@ -297,7 +294,7 @@ class SinglyLL
 
     void Display()
     {
-        PNODE temp=NULL;
+        struct node * temp=NULL;
         temp=first;
 
         while(temp!=NULL)
