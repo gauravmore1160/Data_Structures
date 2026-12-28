@@ -19,8 +19,7 @@ struct node
     struct node *next;
 };
 
-typedef struct node NODE;
-typedef struct node *PNODE;
+
 
 //////////////////////////////////////////////////////////////////////////////////////////
     //
@@ -38,8 +37,8 @@ typedef struct node *PNODE;
 class SinglyCL
 {
     public:
-        PNODE first;
-        PNODE last;
+        struct node * first;
+        struct node * last;
         int iCount;
 
     SinglyCL()
@@ -62,7 +61,7 @@ class SinglyCL
     //////////////////////////////////////////////////////////////////////////////////////////
     void InsertFirst(int iNo)
     {
-        PNODE newn=NULL;
+       struct node * newn=NULL;
         newn=new node;
 
         newn->data=iNo;
@@ -98,7 +97,7 @@ class SinglyCL
     //////////////////////////////////////////////////////////////////////////////////////////
     void InsertLast(int iNo)
     {
-       PNODE newn=NULL;
+       struct node * newn=NULL;
         newn=new node;
 
         newn->data=iNo;
@@ -133,8 +132,8 @@ class SinglyCL
 
     void InsertAtPos(int iNo,int iPos)
     {
-        PNODE newn=NULL;
-        PNODE temp=NULL;
+        struct node * newn=NULL;
+        struct node * temp=NULL;
          if(iPos<1 || iPos>iCount+1)
          {
             cout<<"Invalid Position";
@@ -180,7 +179,7 @@ class SinglyCL
 
     void DeleteFirst()
     {
-        PNODE target=NULL;
+        struct node * target=NULL;
         if(first==NULL&&last==NULL)
         {
             return;
@@ -216,7 +215,7 @@ class SinglyCL
 
     void DeleteLast()
     {
-        PNODE temp=NULL;
+        struct node * temp=NULL;
         if(first==NULL&&last==NULL)
         {
             return;
@@ -257,8 +256,8 @@ class SinglyCL
     void DeleteAtPos(int iPos)
     {
         
-        PNODE temp=NULL;
-        PNODE target=NULL;
+        struct node * temp=NULL;
+        struct node * target=NULL;
          if(iPos<1 || iPos>iCount)
          {
             cout<<"Invalid Position";
@@ -304,7 +303,7 @@ class SinglyCL
         {
             return;
         }
-        PNODE temp=NULL;
+        struct node * temp=NULL;
         temp=first;
         do
         {
